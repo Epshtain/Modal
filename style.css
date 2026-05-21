@@ -1,0 +1,204 @@
+:root {
+  --white: #ffffff;
+  --black: #000000;
+}
+*,
+*::before,
+*::after {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+}
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  list-style-type: none;
+}
+a {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+}
+img {
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+}
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  font-family: monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  height: 100%;
+  line-height: 1.5;
+  color: var(--black);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background-image: url("./images/bmw.avif");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100dvh;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.container {
+  width: 100%;
+  max-width: 1366px;
+  padding: 0 0px;
+  margin: 0 auto;
+}
+.modal-box {
+  z-index: 2;
+  padding: 20px 40px;
+  border: 2px solid rgba(255, 255, 255, 0.335);
+  width: 500px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: red;
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: 450ms ease ease all;
+}
+.modal-box.active {
+  display: flex;
+  transition: 450ms ease ease all;
+}
+.modal-top {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-box-title {
+  font-weight: bold;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: white;
+}
+.modal-box-button {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
+.modal-box-hr {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.335);
+  border: none;
+  outline: none;
+}
+.modal-box-text {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  color: white;
+}
+.modal-button {
+  z-index: 2;
+  display: block;
+  cursor: pointer;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 24px;
+  border-radius: 20px;
+  padding: 18px 40px;
+  border: 2px solid rgba(255, 255, 255, 0.335);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.335),
+    rgba(255, 255, 255, 0.335),
+    rgba(255, 255, 255, 0.335),
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 180% 180%;
+  animation: gradient-animation 4s ease infinite;
+  color: var(--white);
+  transition: 200ms ease all;
+  &:active {
+    opacity: 0.5;
+    transition: 200ms ease all;
+  }
+}
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 100%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+.modal-button.active {
+  display: none;
+  transition: 450ms ease ease all;
+}
+.modal-overlay {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100dvh;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  transition: 450ms ease ease all;
+}
+.modal-overlay.active {
+  display: block;
+  transition: 450ms ease ease all;
+}
